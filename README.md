@@ -30,11 +30,16 @@ Questions:
 
 Facts are stored in `facts.pl`. The sidebar shows all facts and supports import/export.
 
-## Build executables (Windows/Linux)
+## Build executables (Windows/Linux/macOS)
 
 ```bash
 python -m pip install -r requirements.txt
-pyinstaller --onefile --noconsole main.py
+pyinstaller --onefile --noconsole --icon icon.ico --add-data "icon.png;." --add-data "icon.ico;." main.py
 ```
 
 The executable will be created in `dist/`.
+
+Notes:
+- On macOS/Linux, use a colon instead of a semicolon in `--add-data`:
+  `--add-data "icon.png:." --add-data "icon.ico:."`
+- The app uses `icon.png` for the window icon and `icon.ico` for the Windows executable.
